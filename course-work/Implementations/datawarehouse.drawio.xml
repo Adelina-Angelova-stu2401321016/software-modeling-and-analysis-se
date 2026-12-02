@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="draw.io">
+  <diagram id="dwh-tumblr-schema" name="Data Warehouse">
+    <mxGraphModel dx="2992" dy="807" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="dim_blog" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Dim_Blog&lt;/b&gt; (blog)&lt;hr size=&quot;1&quot;/&gt;PK blog_key&lt;br/&gt;blog_id&lt;br/&gt;blog_name" vertex="1">
+          <mxGeometry height="110" width="190" x="405" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_community" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Dim_Community&lt;/b&gt; (community)&lt;hr size=&quot;1&quot;/&gt;PK community_key&lt;br/&gt;community_id&lt;br/&gt;name&lt;br/&gt;short_descr" vertex="1">
+          <mxGeometry height="120" width="210" x="400" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_tag" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Dim_Tag&lt;/b&gt; (tag)&lt;hr size=&quot;1&quot;/&gt;PK tag_key&lt;br/&gt;tag_id&lt;br/&gt;tag_text" vertex="1">
+          <mxGeometry height="110" width="190" x="-20" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_media" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Dim_Media&lt;/b&gt; (Media)&lt;hr size=&quot;1&quot;/&gt;PK media_key&lt;br/&gt;media_id&lt;br/&gt;media_type&lt;br/&gt;m_location" vertex="1">
+          <mxGeometry height="120" width="200" x="410" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_post" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Dim_Post&lt;/b&gt; (post)&lt;hr size=&quot;1&quot;/&gt;PK post_key&lt;br/&gt;post_id&lt;br/&gt;post_text&lt;br/&gt;created_at&lt;br/&gt;scheduled_at" vertex="1">
+          <mxGeometry height="135" width="200" x="405" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_post" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;b&gt;Fact_Post_Activity&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;PK fact_post_key&lt;br/&gt;FK post_key&lt;br/&gt;FK blog_key&lt;br/&gt;FK media_key&lt;br/&gt;FK tag_key&lt;br/&gt;FK community_key&lt;br/&gt;created_at&lt;br/&gt;media_count, tag_count, reblog_count" vertex="1">
+          <mxGeometry height="185" width="250" x="-310" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_choice_tag" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;b&gt;Fact_Choice_Tag&lt;/b&gt; (choicetag)&lt;hr size=&quot;1&quot;/&gt;PK fact_choice_tag_key&lt;br/&gt;FK user_key&lt;br/&gt;FK tag_key&lt;br/&gt;choice_id&lt;br/&gt;created_at&lt;br/&gt;choice_flag, tag_count" vertex="1">
+          <mxGeometry height="165" width="230" x="-290" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_message" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;b&gt;Fact_User_Message&lt;/b&gt; (UMessage)&lt;hr size=&quot;1&quot;/&gt;PK fact_message_key&lt;br/&gt;FK sender_key&lt;br/&gt;FK receiver_key&lt;br/&gt;message_text&lt;br/&gt;flag_one, flag_two&lt;br/&gt;created_at" vertex="1">
+          <mxGeometry height="165" width="230" x="-330" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="e_post_blog" edge="1" parent="1" source="fact_post" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.25;entryX=0;entryY=0.25;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="dim_blog">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_post_comm" edge="1" parent="1" source="fact_post" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.25;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="dim_community">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_post_tag" edge="1" parent="1" source="fact_post" style="endArrow=classic;html=1;rounded=0;exitX=0.65;exitY=0;entryX=0.5;entryY=1;" target="dim_tag">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_post_media" edge="1" parent="1" source="fact_post" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=1;entryX=0;entryY=0.25;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="dim_media">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_post_post" edge="1" parent="1" source="fact_post" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" target="dim_post">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ct_user" edge="1" parent="1" source="fact_choice_tag" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="dim_user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ct_tag" edge="1" parent="1" source="dim_user" style="endArrow=classic;html=1;rounded=0;exitX=0.25;exitY=1;entryX=1;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="dim_tag">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_msg_sender" edge="1" parent="1" source="fact_message" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="dim_user" value="sender">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_msg_receiver" edge="1" parent="1" source="fact_message" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.25;entryX=0;entryY=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="dim_user" value="receiver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4vTX9kUbu0D85M5C87C4-1" edge="1" parent="1" source="fact_choice_tag" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.25;entryX=0;entryY=0.25;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="dim_user" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-117" y="90" as="sourcePoint" />
+            <mxPoint x="848" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dim_user" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Dim_User&lt;/b&gt; (user)&lt;hr size=&quot;1&quot;/&gt;PK user_key&lt;br/&gt;user_id&lt;br/&gt;username" vertex="1">
+          <mxGeometry height="110" width="190" x="390" y="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
